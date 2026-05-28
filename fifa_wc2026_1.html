@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIFA World Cup 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --dark: #0A0C10;
+    --dark2: #111318;
+    --dark3: #181B22;
+    --dark4: #1E2229;
+    --border: rgba(201,168,76,0.18);
+    --border2: rgba(255,255,255,0.06);
+    --text: #F0EDE8;
+    --muted: #8A8880;
+    --accent-blue: #2C6FAC;
+    --accent-green: #1A7A4A;
+    --accent-red: #B03030;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 64px 32px 48px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 70%),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.02) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.02) 40px);
+    pointer-events: none;
+  }
+  .trophy-ring {
+    width: 80px; height: 80px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 36px;
+    box-shadow: 0 0 40px rgba(201,168,76,0.25), inset 0 0 20px rgba(201,168,76,0.08);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 40px rgba(201,168,76,0.25), inset 0 0 20px rgba(201,168,76,0.08); }
+    50% { box-shadow: 0 0 60px rgba(201,168,76,0.4), inset 0 0 30px rgba(201,168,76,0.15); }
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 10vw, 96px);
+    letter-spacing: 6px;
+    line-height: 0.9;
+    background: linear-gradient(135deg, #E8C96A 0%, #C9A84C 40%, #F5E0A0 70%, #C9A84C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    letter-spacing: 5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .hero-dates {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    opacity: 0.7;
+    text-transform: uppercase;
+  }
+  .host-flags {
+    display: flex; align-items: center; justify-content: center;
+    gap: 6px; margin-top: 18px; font-size: 24px;
+  }
+  .host-sep { font-size: 12px; color: var(--muted); letter-spacing: 2px; }
+
+  /* TABS */
+  .nav-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,12,16,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex; gap: 0; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    padding: 16px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    border: none; background: none;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* MAIN */
+  .main { padding: 32px 20px 60px; max-width: 1100px; margin: 0 auto; }
+  .phase { display: none; animation: fadeIn .3s ease; }
+  .phase.visible { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* PHASE HEADER */
+  .phase-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .phase-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .phase-title { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 3px; color: var(--gold-light); }
+  .phase-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* GROUPS GRID */
+  .groups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .group-card {
+    background: var(--dark2);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color .2s, transform .2s;
+  }
+  .group-card:hover { border-color: var(--border); transform: translateY(-2px); }
+  .group-head {
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border2);
+  }
+  .group-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px; letter-spacing: 3px; color: var(--gold);
+  }
+  .group-venues { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+
+  .match-row {
+    display: flex; align-items: center;
+    padding: 9px 16px; gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    transition: background .15s;
+  }
+  .match-row:last-child { border-bottom: none; }
+  .match-row:hover { background: rgba(255,255,255,0.03); }
+  .m-date { font-size: 11px; color: var(--muted); min-width: 44px; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px; }
+  .m-teams { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .m-flag { font-size: 18px; }
+  .m-name { font-size: 12px; color: rgba(240,237,232,0.7); min-width: 0; flex-shrink: 1; text-align: center; font-family: 'Barlow Condensed', sans-serif; letter-spacing: .5px; }
+  .m-vs { font-size: 10px; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 2px; flex-shrink: 0; }
+  .m-venue { font-size: 10px; color: var(--muted); min-width: 36px; text-align: right; font-family: 'Barlow Condensed', sans-serif; }
+
+  /* KO SECTION */
+  .ko-note {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12px; color: rgba(201,168,76,0.8);
+    margin-bottom: 24px;
+    letter-spacing: .5px;
+  }
+  .ko-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .ko-card {
+    background: var(--dark2);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    padding: 14px 16px;
+    transition: border-color .2s, transform .15s;
+    position: relative; overflow: hidden;
+  }
+  .ko-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .ko-card:hover { border-color: var(--border); transform: translateY(-2px); }
+  .ko-card:hover::before { opacity: 1; }
+  .ko-card.gold-border { border-color: rgba(201,168,76,0.3); }
+  .ko-card.gold-border::before { opacity: 1; }
+
+  .ko-date-line { font-size: 11px; color: var(--muted); letter-spacing: 1px; margin-bottom: 10px; font-family: 'Barlow Condensed', sans-serif; display: flex; align-items: center; gap: 6px; }
+  .ko-teams-row { display: flex; align-items: center; gap: 12px; }
+  .ko-team { flex: 1; display: flex; align-items: center; gap: 8px; }
+  .ko-team.right { flex-direction: row-reverse; justify-content: flex-end; }
+  .ko-flag { font-size: 24px; }
+  .ko-tname { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 1px; }
+  .ko-vs-pill {
+    background: var(--dark3);
+    border: 1px solid var(--border2);
+    border-radius: 6px; padding: 4px 8px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 13px;
+    letter-spacing: 2px; color: var(--muted);
+    flex-shrink: 0;
+  }
+  .ko-meta { margin-top: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 10px; letter-spacing: 1px;
+    padding: 3px 9px; border-radius: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+  }
+  .badge-gold { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.2); }
+  .badge-blue { background: rgba(44,111,172,0.15); color: #7EB8F0; border: 1px solid rgba(44,111,172,0.25); }
+  .badge-green { background: rgba(26,122,74,0.15); color: #5FD89A; border: 1px solid rgba(26,122,74,0.25); }
+  .badge-red { background: rgba(176,48,48,0.15); color: #F08080; border: 1px solid rgba(176,48,48,0.25); }
+  .badge-muted { background: rgba(255,255,255,0.05); color: var(--muted); border: 1px solid var(--border2); }
+
+  .ko-note-text { font-size: 11px; color: var(--muted); margin-left: auto; font-style: italic; }
+
+  /* FINAL CARD */
+  .final-wrap { max-width: 560px; margin: 0 auto; }
+  .final-card {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(10,12,16,0) 60%);
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 16px; padding: 32px 28px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .final-card::after {
+    content: '';
+    position: absolute; inset: -50%; 
+    background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201,168,76,0.06), transparent);
+    pointer-events: none;
+  }
+  .final-stadium { font-size: 12px; letter-spacing: 3px; color: var(--gold); font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; margin-bottom: 24px; opacity: 0.8; }
+  .final-teams { display: flex; align-items: center; justify-content: center; gap: 28px; margin-bottom: 24px; }
+  .final-team { text-align: center; }
+  .final-flag { font-size: 56px; display: block; margin-bottom: 8px; }
+  .final-tname { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px; color: var(--gold-light); }
+  .final-vs { font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 4px; color: rgba(201,168,76,0.3); }
+  .final-divider { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0 auto 16px; }
+  .final-label { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
+  .final-sub { font-size: 12px; color: var(--muted); }
+
+  .third-card {
+    background: var(--dark2); border: 1px solid var(--border2);
+    border-radius: 12px; padding: 14px 16px;
+    margin-top: 14px; display: flex; align-items: center; gap: 12px;
+  }
+  .third-label { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+
+  /* DECORATIVE LINE */
+  .section-line {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 20px; margin-top: 32px;
+  }
+  .section-line span { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+  .section-line::before, .section-line::after { content: ''; flex: 1; height: 1px; background: var(--border2); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.2); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="trophy-ring">🏆</div>
+  <div class="hero-title">WORLD CUP 2026</div>
+  <div class="hero-sub">FIFA World Cup · 48 selecciones · 3 sedes</div>
+  <div class="hero-dates">11 de junio — 19 de julio, 2026</div>
+  <div class="host-flags">
+    <span>🇺🇸</span><span class="host-sep">· · ·</span>
+    <span>🇨🇦</span><span class="host-sep">· · ·</span>
+    <span>🇲🇽</span>
+  </div>
+</div>
+
+<nav class="nav-bar">
+  <button class="tab active" onclick="show('groups',this)">⬛ Grupos</button>
+  <button class="tab" onclick="show('r32',this)">32avos</button>
+  <button class="tab" onclick="show('r16',this)">Octavos</button>
+  <button class="tab" onclick="show('qf',this)">Cuartos</button>
+  <button class="tab" onclick="show('sf',this)">Semis</button>
+  <button class="tab" onclick="show('final',this)">🏆 Final</button>
+</nav>
+
+<div class="main">
+
+  <!-- GRUPOS -->
+  <div class="phase visible" id="phase-groups">
+    <div class="phase-header">
+      <div class="phase-icon">⚽</div>
+      <div>
+        <div class="phase-title">Fase de Grupos</div>
+        <div class="phase-desc">12 grupos · 48 equipos · 12 jun – 27 jun 2026</div>
+      </div>
+    </div>
+    <div class="groups-grid">
+
+      <!-- Grupo A -->
+      <div class="group-card">
+        <div class="group-head">
+          <span class="group-label">Grupo A</span>
+          <span class="group-venues">Miami · Los Ángeles</span>
+        </div>
+        <div class="match-row"><span class="m-date">12 jun</span><div class="m-teams"><span class="m-flag">🇺🇸</span><span class="m-name">EE.UU.</span><span class="m-vs">VS</span><span class="m-name">Serbia</span><span class="m-flag">🇷🇸</span></div><span class="m-venue">Miami</span></div>
+        <div class="match-row"><span class="m-date">12 jun</span><div class="m-teams"><span class="m-flag">🇵🇦</span><span class="m-name">Panamá</span><span class="m-vs">VS</span><span class="m-name">Jamaica</span><span class="m-flag">🇯🇲</span></div><span class="m-venue">LA</span></div>
+        <div class="match-row"><span class="m-date">16 jun</span><div class="m-teams"><span class="m-flag">🇺🇸</span><span class="m-name">EE.UU.</span><span class="m-vs">VS</span><span class="m-name">Panamá</span><span class="m-flag">🇵🇦</span></div><span class="m-venue">Miami</span></div>
+        <div class="match-row"><span class="m-date">16 jun</span><div class="m-teams"><span class="m-flag">🇷🇸</span><span class="m-name">Serbia</span><span class="m-vs">VS</span><span class="m-name">Jamaica</span><span class="m-flag">🇯🇲</span></div><span class="m-venue">LA</span></div>
+        <div class="match-row"><span class="m-date">20 jun</span><div class="m-teams"><span class="m-flag">🇺🇸</span><span class="m-name">EE.UU.</span><span class="m-vs">VS</span><span class="m-name">Jamaica</span><span class="m-flag">🇯🇲</span></div><span class="m-venue">LA</span></div>
+        <div class="match-row"><span class="m-date">20 jun</span><div class="m-teams"><span class="m-flag">🇵🇦</span><span class="m-name">Panamá</span><span class="m-vs">VS</span><span class="m-name">Serbia</span><span class="m-flag">🇷🇸</span></div><span class="m-venue">Miami</span></div>
+      </div>
+
+      <!-- Grupo B -->
+      <div class="group-card">
+        <div class="group-head">
+          <span class="group-label">Grupo B</span>
+          <span class="group-venues">Nueva York · Boston</span>
+        </div>
+        <div class="match-row"><span class="m-date">13 jun</span><div class="m-teams"><span class="m-flag">🇦🇷</span><span class="m-name">Argentina</span><span class="m-vs">VS</span><span class="m-name">Marruecos</span><span class="m-flag">🇲🇦</span></div><span class="m-venue">NY</span></div>
+        <div class="match-row"><span class="m-date">13 jun</span><div class="m-teams"><span class="m-flag">🇮🇶</span><span class="m-name">Irak</span><span class="m-vs">VS</span><span class="m-name">Ucrania</span><span class="m-flag">🇺🇦</span></div><span class="m-venue">Boston</span></div>
+        <div class="match-row"><span class="m-date">17 jun</span><div class="m-teams"><span class="m-flag">🇦🇷</span><span class="m-name">Argentina</span><span class="m-vs">VS</span><span class="m-name">Irak</span><span class="m-flag">🇮🇶</span></div><span class="m-venue">NY</span></div>
+        <div class="match-row"><span class="m-date">17 jun</span><div class="m-teams"><span class="m-flag">🇲🇦</span><span class="m-name">Marruecos</span><span class="m-vs">VS</span><span class="m-name">Ucrania</span><span class="m-flag">🇺🇦</span></div><span class="m-venue">Boston</span></div>
+        <div class="match-row"><span class="m-date">21 jun</span><div class="m-teams"><span class="m-flag">🇦🇷</span><span class="m-name">Argentina</span><span class="m-vs">VS</span><span class="m-name">Ucrania</span><span class="m-flag">🇺🇦</span></div><span class="m-venue">Boston</span></div>
+        <div class="match-row"><span class="m-date">21 jun</span><div class="m-teams"><span class="m-flag">🇲🇦</span><span class="m-name">Marruecos</span><span class="m-vs">VS</span><span class="m-name">Irak</span><span class="m-flag">🇮🇶</span></div><span class="m-venue">NY</span></div>
+      </div>
+
+      <!-- Grupo C -->
+      <div class="group-card">
+        <div class="group-head">
+          <span class="group-label">Grupo C</span>
+          <span class="group-venues">CDMX · Guadalajara</span>
+        </div>
+        <div class="match-row"><span class="m-date">14 jun</span><div class="m-teams"><span class="m-flag">🇲🇽</span><span class="m-name">México</span><span class="m-vs">VS</span><span class="m-name">Nigeria</span><span class="m-flag">🇳🇬</span></div><span class="m-venue">CDMX</span></div>
+        <div class="match-row"><span class="m-date">14 jun</span><div class="m-teams"><span class="m-flag">🇧🇪</span><span class="m-name">Bélgica</span><span class="m-vs">VS</span><span class="m-name">Eslovaquia</span><span class="m-flag">🇸🇰</span></div><span class="m-venue">Gdl</span></div>
+        <div class="match-row"><span class="m-date">18 jun</span><div class="m-teams"><span class="m-flag">🇲🇽</span><span class="m-name">México</span><span class="m-vs">VS</span><span class="m-name">Bélgica</span><span class="m-flag">🇧🇪</span></div><span class="m-venue">CDMX</span></div>
+        <div class="match-row"><span class="m-date">18 jun</span><div class="m-teams"><span class="m-flag">🇳🇬</span><span class="m-name">Nigeria</span><span class="m-vs">VS</span><span class="m-name">Eslovaquia</span><span class="m-flag">🇸🇰</span></div><span class="m-venue">Gdl</span></div>
+        <div class="match-row"><span class="m-date">22 jun</span><div class="m-teams"><span class="m-flag">🇲🇽</span><span class="m-name">México</span><span class="m-vs">VS</span><span class="m-name">Eslovaquia</span><span class="m-flag">🇸🇰</span></div><span class="m-venue">Gdl</span></div>
+        <div class="match-row"><span class="m-date">22 jun</span><div class="m-teams"><span class="m-flag">🇳🇬</span><span class="m-name">Nigeria</span><span class="m-vs">VS</span><span class="m-name">Bélgica</span><span class="m-flag">🇧🇪</span></div><span class="m-venue">CDMX</span></div>
+      </div>
+
+      <!-- Grupo D -->
+      <div class="group-card">
+        <div class="group-head">
+          <span class="group-label">Grupo D</span>
+          <span class="group-venues">Dallas · Seattle</span>
+        </div>
+        <div class="match-row"><span class="m-date">14 jun</span><div class="m-teams"><span class="m-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><span class="m-name">Inglaterra</span><span class="m-vs">VS</span><span class="m-name">Camerún</span><span class="m-flag">🇨🇲</span></div><span class="m-venue">Dallas</span></div>
+        <div class="match-row"><span class="m-date">14 jun</span><div class="m-teams"><span class="m-flag">🇹🇳</span><span class="m-name">Túnez</span><span class="m-vs">VS</span><span class="m-name">Rep. Checa</span><span class="m-flag">🇨🇿</span></div><span class="m-venue">Seattle</span></div>
+        <div class="match-row"><span class="m-date">18 jun</span><div class="m-teams"><span class="m-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><span class="m-name">Inglaterra</span><span class="m-vs">VS</span><span class="m-name">Túnez</span><span class="m-flag">🇹🇳</span></div><span class="m-venue">Dallas</span></div>
+        <div class="match-row"><span class="m-date">18 jun</span><div class="m-teams"><span class="m-flag">🇨🇲</span><span class="m-name">Camerún</span><span class="m-vs">VS</span><span class="m-name">Rep. Checa</span><span class="m-flag">🇨🇿</span></div><span class="m-venue">Seattle</span></div>
+        <div class="match-row"><span class="m-date">22 jun</span><div class="m-teams"><span class="m-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><span class="m-name">Inglaterra</span><span class="m-vs">VS</span><span class="m-name">Rep. Checa</span><span class="m-flag">🇨🇿</span></div><span class="m-venue">Seattle</span></div>
+        <div class="match-row"><span class="m-date">22 jun</span><div class="m-teams"><span class="m-flag">🇨🇲</span><span class="m-name">Camerún</span><span class="m-vs">VS</span><span class="m-name">Túnez</span><span class="m-flag">🇹🇳</span></div><span class="m-venue">Dallas</span></div>
+      </div>
+
+      <!-- Grupo E -->
+      <div class="group-card">
+        <div class="group-head">
+          <span class="group-label">Grupo E</span>
+          <span class="group-venues">San Francisco · LA</span>
+        </div>
+        <div class="match-row"><span class="m-date">15 jun</span><div class="m-teams"><span class="m-flag">🇫🇷</span><span class="m-name">Francia</span><span class="m-vs">VS</span><span class="m-name">Arabia S.</span><span class="m-flag">🇸🇦</span></div><span class="m-venue">SF</span></div>
+        <div class="match-row"><span class="m-date">15 jun</span><div class="m-teams"><span class="m-flag">🇩🇰</span><span class="m-name">Dinamarca</span><span class="m-vs">VS</span><span class="m-name">China</span><span class="m-flag">🇨🇳</span></div><span class="m-venue">LA</span></div>
+        <div class="match-row"><span class="m-date">19 jun</span><div class="m-teams"><span class="m-flag">🇫🇷</span><span class="m-name">Francia</span><span class="m-vs">VS</span><span class="m-name">Dinamarca</span><span class="m-flag">🇩🇰</span></div><span class="m-venue">SF</span></div>
+        <div class="match-row"><span class="m-date">19 jun</span><div class="m-teams"><span class="m-flag">🇸🇦</span><span class="m-name">Arabia S.</span><span class="m-vs">VS</span><span class="m-name">China</span><span class="m-flag">🇨🇳</span></div><span class="m-venue">LA</span></div>
+        <div class="match-row"><span class="m-date">23 jun</span><div class="m-teams"><span class="m-flag">🇫🇷</span><span class="m-name">Francia</span><span class="m-vs">VS</span><span class="m-name">China</span><span class="m-flag">🇨🇳</span></div><span class="m-venue">LA</span></div>
+        <div class="match-row"><span class="m-date">23 jun</span><div class="m-teams"><span class="m-flag">🇸🇦</span><span class="m-name">Arabia S.</span><span class="m-vs">VS</span><span class="m-name">Dinamarca</span><span class="m-flag">🇩🇰</span></div><span class="m-venue">SF</span></div>
+      </div>
+
+      <!-- Grupo F -->
+      <div class="group-card">
+        <div class="group-head">
+          <span class="group-label">Grupo F</span>
+          <span class="group-venues">Toronto · Vancouver</span>
+        </div>
+        <div class="match-row"><span class="m-date">15 jun</span><div class="m-teams"><span class="m-flag">🇧🇷</span><span class="m-name">Brasil</span><span class="m-vs">VS</span><span class="m-name">Japón</span><span class="m-flag">🇯🇵</span></div><span class="m-venue">Toronto</span></div>
+        <div class="match-row"><span class="m-date">15 jun</span><div class="m-teams"><span class="m-flag">🇬🇭</span><span class="m-name">Ghana</span><span class="m-vs">VS</span><span class="m-name">Perú</span><span class="m-flag">🇵🇪</span></div><span class="m-venue">Vancouver</span></div>
+        <div class="match-row"><span class="m-date">19 jun</span><div class="m-teams"><span class="m-flag">🇧🇷</span><span class="m-name">Brasil</span><span class="m-vs">VS</span><span class="m-name">Ghana</span><span class="m-flag">🇬🇭</span></div><span class="m-venue">Toronto</span></div>
+        <div class="match-row"><span class="m-date">19 jun</span><div class="m-teams"><span class="m-flag">🇯🇵</span><span class="m-name">Japón</span><span class="m-vs">VS</span><span class="m-name">Perú</span><span class="m-flag">🇵🇪</span></div><span class="m-venue">Vancouver</span></div>
+        <div class="match-row"><span class="m-date">23 jun</span><div class="m-teams"><span class="m-flag">🇧🇷</span><span class="m-name">Brasil</span><span class="m-vs">VS</span><span class="m-name">Perú</span><span class="m-flag">🇵🇪</span></div><span class="m-venue">Vancouver</span></div>
+        <div class="match-row"><span class="m-date">23 jun</span><div class="m-teams"><span class="m-flag">🇯🇵</span><span class="m-name">Japón</span><span class="m-vs">VS</span><span class="m-name">Ghana</span><span class="m-flag">🇬🇭</span></div><span class="m-venue">Toronto</span></div>
+      </div>
+
+      <!-- Grupo G -->
+      <div class="group-card">
+        <div class="group-head">
+          <span class="group-label">Grupo G</span>
+          <span class="group-venues">Houston · Kansas City</span>
+        </div>
+        <div class="match-row"><span class="m-date">16 jun</span><div class="m-teams"><span class="m-flag">🇵🇹</span><span class="m-name">Portugal</span><span class="m-vs">VS</span><span class="m-name">Indonesia</span><span class="m-flag">🇮🇩</span></div><span class="m-venue">Houston</span></div>
+        <div class="match-row"><span class="m-date">16 jun</span><div class="m-teams"><span class="m-flag">🇺🇾</span><span class="m-name">Uruguay</span><span class="m-vs">VS</span><span class="m-name">Kenia</span><span class="m-flag">🇰🇪</span></div><span class="m-venue">KC</span></div>
+        <div class="match-row"><span class="m-date">20 jun</span><div class="m-teams"><span class="m-flag">🇵🇹</span><span class="m-name">Portugal</span><span class="m-vs">VS</span><span class="m-name">Uruguay</span><span class="m-flag">🇺🇾</span></div><span class="m-venue">Houston</span></div>
+        <div class="match-row"><span class="m-date">20 jun</span><div class="m-teams"><span class="m-flag">🇮🇩</span><span class="m-name">Indonesia</span><span class="m-vs">VS</span><span class="m-name">Kenia</span><span class="m-flag">🇰🇪</span></div><span class="m-venue">KC</span></div>
+        <div class="match-row"><span class="m-date">24 jun</span><div class="m-teams"><span class="m-flag">🇵🇹</span><span class="m-name">Portugal</span><span class="m-vs">VS</span><span class="m-name">Kenia</span><span class="m-flag">🇰🇪</span></div><span class="m-venue">KC</span></div>
+        <div class="match-row"><span class="m-date">24 jun</span><div class="m-teams"><span class="m-flag">🇮🇩</span><span class="m-name">Indonesia</span><span class="m-vs">VS</span><span class="m-name">Uruguay</span><span class="m-flag">🇺🇾</span></div><span class="m-venue">Houston</span></div>
+      </div>
+
+      <!-- Grupo H -->
+      <div class="group-card">
+        <div class="group-head">
+          <span class="group-label">Grupo H</span>
+          <span class="group-venues">Atlanta · Filadelfia</span>
+        </div>
+        <div class="match-row"><span class="m-date">16 jun</span><div class="m-teams"><span class="m-flag">🇪🇸</span><span class="m-name">España</span><span class="m-vs">VS</span><span class="m-name">Suiza</span><span class="m-flag">🇨🇭</span></div><span class="m-venue">Atlanta</span></div>
+        <div class="match-row"><span class="m-date">16 jun</span><div class="m-teams"><span class="m-flag">🇨🇱</span><span class="m-name">Chile</span><span class="m-vs">VS</span><span class="m-name">Tonga</span><span class="m-flag">🇹🇴</span></div><span class="m-venue">Philly</span></div>
+        <div class="match-row"><span class="m-date">20 jun</span><div class="m-teams"><span class="m-flag">🇪🇸</span><span class="m-name">España</span><span class="m-vs">VS</span><span class="m-name">Chile</span><span class="m-flag">🇨🇱</span></div><span class="m-venue">Atlanta</span></div>
+        <div class="match-row"><span class="m-date">20 jun</span><div class="m-teams"><span class="m-flag">🇨🇭</span><span class="m-name">Suiza</span><span class="m-vs">VS</span><span class="m-name">Tonga</span><span class="m-flag">🇹🇴</span></div><span class="m-venue">Philly</span></div>
+        <div class="match-row"><span class="m-date">24 jun</span><div class="m-teams"><span class="m-flag">🇪🇸</span><span class="m-name">España</span><span class="m-vs">VS</span><span class="m-name">Tonga</span><span class="m-flag">🇹🇴</span></div><span class="m-venue">Philly</span></div>
+        <div class="match-row"><span class="m-date">24 jun</span><div class="m-teams"><span class="m-flag">🇨🇱</span><span class="m-name">Chile</span><span class="m-vs">VS</span><span class="m-name">Suiza</span><span class="m-flag">🇨🇭</span></div><span class="m-venue">Atlanta</span></div>
+      </div>
+
+      <!-- Grupo I -->
+      <div class="group-card">
+        <div class="group-head">
+          <span class="group-label">Grupo I</span>
+          <span class="group-venues">Monterrey · Dallas</span>
+        </div>
+        <div class="match-row"><span class="m-date">17 jun</span><div class="m-teams"><span class="m-flag">🇩🇪</span><span class="m-name">Alemania</span><span class="m-vs">VS</span><span class="m-name">Bangladesh</span><span class="m-flag">🇧🇩</span></div><span class="m-venue">Mty</span></div>
+        <div class="match-row"><span class="m-date">17 jun</span><div class="m-teams"><span class="m-flag">🇦🇺</span><span class="m-name">Australia</span><span class="m-vs">VS</span><span class="m-name">Guinea</span><span class="m-flag">🇬🇳</span></div><span class="m-venue">Dallas</span></div>
+        <div class="match-row"><span class="m-date">21 jun</span><div class="m-teams"><span class="m-flag">🇩🇪</span><span class="m-name">Alemania</span><span class="m-vs">VS</span><span class="m-name">Australia</span><span class="m-flag">🇦🇺</span></div><span class="m-venue">Mty</span></div>
+        <div class="match-row"><span class="m-date">21 jun</span><div class="m-teams"><span class="m-flag">🇧🇩</span><span class="m-name">Bangladesh</span><span class="m-vs">VS</span><span class="m-name">Guinea</span><span class="m-flag">🇬🇳</span></div><span class="m-venue">Dallas</span></div>
+        <div class="match-row"><span class="m-date">25 jun</span><div class="m-teams"><span class="m-flag">🇩🇪</span><span class="m-name">Alemania</span><span class="m-vs">VS</span><span class="m-name">Guinea</span><span class="m-flag">🇬🇳</span></div><span class="m-venue">Dallas</span></div>
+        <div class="match-row"><span class="m-date">25 jun</span><div class="m-teams"><span class="m-flag">🇧🇩</span><span class="m-name">Bangladesh</span><span class="m-vs">VS</span><span class="m-name">Australia</span><span class="m-flag">🇦🇺</span></div><span class="m-venue">Mty</span></div>
+      </div>
+
+      <!-- Grupo J -->
+      <div class="group-card">
+        <div class="group-head">
+          <span class="group-label">Grupo J</span>
+          <span class="group-venues">Boston · Filadelfia</span>
+        </div>
+        <div class="match-row"><span class="m-date">17 jun</span><div class="m-teams"><span class="m-flag">🇳🇱</span><span class="m-name">P. Bajos</span><span class="m-vs">VS</span><span class="m-name">Turquía</span><span class="m-flag">🇹🇷</span></div><span class="m-venue">Boston</span></div>
+        <div class="match-row"><span class="m-date">17 jun</span><div class="m-teams"><span class="m-flag">🇨🇴</span><span class="m-name">Colombia</span><span class="m-vs">VS</span><span class="m-name">Rumanía</span><span class="m-flag">🇷🇴</span></div><span class="m-venue">Philly</span></div>
+        <div class="match-row"><span class="m-date">21 jun</span><div class="m-teams"><span class="m-flag">🇳🇱</span><span class="m-name">P. Bajos</span><span class="m-vs">VS</span><span class="m-name">Colombia</span><span class="m-flag">🇨🇴</span></div><span class="m-venue">Boston</span></div>
+        <div class="match-row"><span class="m-date">21 jun</span><div class="m-teams"><span class="m-flag">🇹🇷</span><span class="m-name">Turquía</span><span class="m-vs">VS</span><span class="m-name">Rumanía</span><span class="m-flag">🇷🇴</span></div><span class="m-venue">Philly</span></div>
+        <div class="match-row"><span class="m-date">25 jun</span><div class="m-teams"><span class="m-flag">🇳🇱</span><span class="m-name">P. Bajos</span><span class="m-vs">VS</span><span class="m-name">Rumanía</span><span class="m-flag">🇷🇴</span></div><span class="m-venue">Philly</span></div>
+        <div class="match-row"><span class="m-date">25 jun</span><div class="m-teams"><span class="m-flag">🇨🇴</span><span class="m-name">Colombia</span><span class="m-vs">VS</span><span class="m-name">Turquía</span><span class="m-flag">🇹🇷</span></div><span class="m-venue">Boston</span></div>
+      </div>
+
+      <!-- Grupo K -->
+      <div class="group-card">
+        <div class="group-head">
+          <span class="group-label">Grupo K</span>
+          <span class="group-venues">San Francisco · Seattle</span>
+        </div>
+        <div class="match-row"><span class="m-date">18 jun</span><div class="m-teams"><span class="m-flag">🇰🇷</span><span class="m-name">Corea del S.</span><span class="m-vs">VS</span><span class="m-name">Ecuador</span><span class="m-flag">🇪🇨</span></div><span class="m-venue">SF</span></div>
+        <div class="match-row"><span class="m-date">18 jun</span><div class="m-teams"><span class="m-flag">🇦🇹</span><span class="m-name">Austria</span><span class="m-vs">VS</span><span class="m-name">R. Dominicana</span><span class="m-flag">🇩🇴</span></div><span class="m-venue">Seattle</span></div>
+        <div class="match-row"><span class="m-date">22 jun</span><div class="m-teams"><span class="m-flag">🇰🇷</span><span class="m-name">Corea del S.</span><span class="m-vs">VS</span><span class="m-name">Austria</span><span class="m-flag">🇦🇹</span></div><span class="m-venue">SF</span></div>
+        <div class="match-row"><span class="m-date">22 jun</span><div class="m-teams"><span class="m-flag">🇪🇨</span><span class="m-name">Ecuador</span><span class="m-vs">VS</span><span class="m-name">R. Dominicana</span><span class="m-flag">🇩🇴</span></div><span class="m-venue">Seattle</span></div>
+        <div class="match-row"><span class="m-date">26 jun</span><div class="m-teams"><span class="m-flag">🇰🇷</span><span class="m-name">Corea del S.</span><span class="m-vs">VS</span><span class="m-name">R. Dominicana</span><span class="m-flag">🇩🇴</span></div><span class="m-venue">Seattle</span></div>
+        <div class="match-row"><span class="m-date">26 jun</span><div class="m-teams"><span class="m-flag">🇪🇨</span><span class="m-name">Ecuador</span><span class="m-vs">VS</span><span class="m-name">Austria</span><span class="m-flag">🇦🇹</span></div><span class="m-venue">SF</span></div>
+      </div>
+
+      <!-- Grupo L -->
+      <div class="group-card">
+        <div class="group-head">
+          <span class="group-label">Grupo L</span>
+          <span class="group-venues">Vancouver · Kansas City</span>
+        </div>
+        <div class="match-row"><span class="m-date">19 jun</span><div class="m-teams"><span class="m-flag">🇮🇹</span><span class="m-name">Italia</span><span class="m-vs">VS</span><span class="m-name">Sudáfrica</span><span class="m-flag">🇿🇦</span></div><span class="m-venue">Van</span></div>
+        <div class="match-row"><span class="m-date">19 jun</span><div class="m-teams"><span class="m-flag">🇨🇦</span><span class="m-name">Canadá</span><span class="m-vs">VS</span><span class="m-name">Venezuela</span><span class="m-flag">🇻🇪</span></div><span class="m-venue">KC</span></div>
+        <div class="match-row"><span class="m-date">23 jun</span><div class="m-teams"><span class="m-flag">🇮🇹</span><span class="m-name">Italia</span><span class="m-vs">VS</span><span class="m-name">Canadá</span><span class="m-flag">🇨🇦</span></div><span class="m-venue">Van</span></div>
+        <div class="match-row"><span class="m-date">23 jun</span><div class="m-teams"><span class="m-flag">🇿🇦</span><span class="m-name">Sudáfrica</span><span class="m-vs">VS</span><span class="m-name">Venezuela</span><span class="m-flag">🇻🇪</span></div><span class="m-venue">KC</span></div>
+        <div class="match-row"><span class="m-date">27 jun</span><div class="m-teams"><span class="m-flag">🇮🇹</span><span class="m-name">Italia</span><span class="m-vs">VS</span><span class="m-name">Venezuela</span><span class="m-flag">🇻🇪</span></div><span class="m-venue">KC</span></div>
+        <div class="match-row"><span class="m-date">27 jun</span><div class="m-teams"><span class="m-flag">🇨🇦</span><span class="m-name">Canadá</span><span class="m-vs">VS</span><span class="m-name">Sudáfrica</span><span class="m-flag">🇿🇦</span></div><span class="m-venue">Van</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RONDA 32 -->
+  <div class="phase" id="phase-r32">
+    <div class="phase-header">
+      <div class="phase-icon">⚡</div>
+      <div>
+        <div class="phase-title">Ronda de 32</div>
+        <div class="phase-desc">Proyección probable · 29 jun – 6 jul 2026</div>
+      </div>
+    </div>
+    <div class="ko-note">🔮 Cruces basados en pronósticos de clasificación por grupo. Los favoritos se listan primero.</div>
+    <div class="ko-grid">
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 29 jun · Miami</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇺🇸</span><span class="ko-tname">EE.UU.</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Camerún</span><span class="ko-flag">🇨🇲</span></div></div><div class="ko-meta"><span class="badge badge-blue">Probable</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 29 jun · Nueva York</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇦🇷</span><span class="ko-tname">Argentina</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Rumanía</span><span class="ko-flag">🇷🇴</span></div></div><div class="ko-meta"><span class="badge badge-blue">Probable</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 30 jun · CDMX</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇲🇽</span><span class="ko-tname">México</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Kenia</span><span class="ko-flag">🇰🇪</span></div></div><div class="ko-meta"><span class="badge badge-blue">Probable</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 30 jun · Dallas</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><span class="ko-tname">Inglaterra</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Arabia S.</span><span class="ko-flag">🇸🇦</span></div></div><div class="ko-meta"><span class="badge badge-blue">Probable</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 1 jul · San Francisco</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇫🇷</span><span class="ko-tname">Francia</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Ghana</span><span class="ko-flag">🇬🇭</span></div></div><div class="ko-meta"><span class="badge badge-blue">Probable</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 1 jul · Toronto</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇧🇷</span><span class="ko-tname">Brasil</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Tonga</span><span class="ko-flag">🇹🇴</span></div></div><div class="ko-meta"><span class="badge badge-green">Alta</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 2 jul · Houston</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇵🇹</span><span class="ko-tname">Portugal</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Colombia</span><span class="ko-flag">🇨🇴</span></div></div><div class="ko-meta"><span class="badge badge-blue">Probable</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 2 jul · Atlanta</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇪🇸</span><span class="ko-tname">España</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Guinea</span><span class="ko-flag">🇬🇳</span></div></div><div class="ko-meta"><span class="badge badge-green">Alta</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 3 jul · Monterrey</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇩🇪</span><span class="ko-tname">Alemania</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Chile</span><span class="ko-flag">🇨🇱</span></div></div><div class="ko-meta"><span class="badge badge-blue">Probable</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 3 jul · Boston</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇳🇱</span><span class="ko-tname">P. Bajos</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Eslovaquia</span><span class="ko-flag">🇸🇰</span></div></div><div class="ko-meta"><span class="badge badge-blue">Probable</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 4 jul · San Francisco</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇰🇷</span><span class="ko-tname">Corea del S.</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Dinamarca</span><span class="ko-flag">🇩🇰</span></div></div><div class="ko-meta"><span class="badge badge-muted">50/50</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 4 jul · Vancouver</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇯🇵</span><span class="ko-tname">Japón</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Marruecos</span><span class="ko-flag">🇲🇦</span></div></div><div class="ko-meta"><span class="badge badge-muted">50/50</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 5 jul · Kansas City</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇺🇾</span><span class="ko-tname">Uruguay</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Rep. Checa</span><span class="ko-flag">🇨🇿</span></div></div><div class="ko-meta"><span class="badge badge-blue">Probable</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 5 jul · Filadelfia</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇹🇷</span><span class="ko-tname">Turquía</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Ucrania</span><span class="ko-flag">🇺🇦</span></div></div><div class="ko-meta"><span class="badge badge-muted">50/50</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 6 jul · Seattle</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇦🇹</span><span class="ko-tname">Austria</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Bélgica</span><span class="ko-flag">🇧🇪</span></div></div><div class="ko-meta"><span class="badge badge-muted">50/50</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 6 jul · Vancouver</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇮🇹</span><span class="ko-tname">Italia</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Australia</span><span class="ko-flag">🇦🇺</span></div></div><div class="ko-meta"><span class="badge badge-blue">Probable</span></div></div>
+    </div>
+  </div>
+
+  <!-- OCTAVOS -->
+  <div class="phase" id="phase-r16">
+    <div class="phase-header">
+      <div class="phase-icon">🔥</div>
+      <div>
+        <div class="phase-title">Octavos de Final</div>
+        <div class="phase-desc">Proyección probable · 8–12 jul 2026</div>
+      </div>
+    </div>
+    <div class="ko-note">🔮 Cruces proyectados según los favoritos de cada zona del cuadro.</div>
+    <div class="ko-grid">
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 8 jul · Miami</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇺🇸</span><span class="ko-tname">EE.UU.</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Francia</span><span class="ko-flag">🇫🇷</span></div></div><div class="ko-meta"><span class="badge badge-red">50/50</span><span class="ko-note-text">Duelo estelar de la zona</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 8 jul · Dallas</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇦🇷</span><span class="ko-tname">Argentina</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Portugal</span><span class="ko-flag">🇵🇹</span></div></div><div class="ko-meta"><span class="badge badge-gold">Duelo estelar</span><span class="ko-note-text">Posible fin de era</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 9 jul · CDMX</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇲🇽</span><span class="ko-tname">México</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Alemania</span><span class="ko-flag">🇩🇪</span></div></div><div class="ko-meta"><span class="badge badge-gold">Revancha histórica</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 9 jul · Atlanta</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇪🇸</span><span class="ko-tname">España</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Inglaterra</span><span class="ko-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span></div></div><div class="ko-meta"><span class="badge badge-gold">Reedición Euro</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 10 jul · Toronto</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇧🇷</span><span class="ko-tname">Brasil</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">P. Bajos</span><span class="ko-flag">🇳🇱</span></div></div><div class="ko-meta"><span class="badge badge-blue">Probable</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 10 jul · Houston</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇺🇾</span><span class="ko-tname">Uruguay</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Japón</span><span class="ko-flag">🇯🇵</span></div></div><div class="ko-meta"><span class="badge badge-muted">50/50</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 11 jul · Nueva York</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇰🇷</span><span class="ko-tname">Corea del S.</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Italia</span><span class="ko-flag">🇮🇹</span></div></div><div class="ko-meta"><span class="badge badge-muted">50/50</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 12 jul · Boston</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇧🇪</span><span class="ko-tname">Bélgica</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Marruecos</span><span class="ko-flag">🇲🇦</span></div></div><div class="ko-meta"><span class="badge badge-muted">50/50</span></div></div>
+    </div>
+  </div>
+
+  <!-- CUARTOS -->
+  <div class="phase" id="phase-qf">
+    <div class="phase-header">
+      <div class="phase-icon">💥</div>
+      <div>
+        <div class="phase-title">Cuartos de Final</div>
+        <div class="phase-desc">Proyección probable · 14–16 jul 2026</div>
+      </div>
+    </div>
+    <div class="ko-note">🔮 Los cuatro duelos más probables si los favoritos avanzan.</div>
+    <div class="ko-grid">
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 14 jul · Dallas</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇧🇷</span><span class="ko-tname">Brasil</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Argentina</span><span class="ko-flag">🇦🇷</span></div></div><div class="ko-meta"><span class="badge badge-gold">El Superclásico</span><span class="ko-note-text">El partido más esperado</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 14 jul · Atlanta</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇫🇷</span><span class="ko-tname">Francia</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">España</span><span class="ko-flag">🇪🇸</span></div></div><div class="ko-meta"><span class="badge badge-gold">Clásico europeo</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 15 jul · Nueva York</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇩🇪</span><span class="ko-tname">Alemania</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Inglaterra</span><span class="ko-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span></div></div><div class="ko-meta"><span class="badge badge-blue">Probable</span></div></div>
+      <div class="ko-card gold-border"><div class="ko-date-line">📅 16 jul · Miami</div><div class="ko-teams-row"><div class="ko-team"><span class="ko-flag">🇵🇹</span><span class="ko-tname">Portugal</span></div><div class="ko-vs-pill">VS</div><div class="ko-team right"><span class="ko-tname">Italia</span><span class="ko-flag">🇮🇹</span></div></div><div class="ko-meta"><span class="badge badge-muted">50/50</span><span class="ko-note-text">Clásico latino</span></div></div>
+    </div>
+  </div>
+
+  <!-- SEMIFINALES -->
+  <div class="phase" id="phase-sf">
+    <div class="phase-header">
+      <div class="phase-icon">🌟</div>
+      <div>
+        <div class="phase-title">Semifinales</div>
+        <div class="phase-desc">Proyección probable · 18–19 jul 2026</div>
+      </div>
+    </div>
+    <div class="ko-note">🔮 Las dos semis más probables si los favoritos pasan cuartos.</div>
+    <div class="ko-grid">
+      <div class="ko-card gold-border" style="padding: 20px 20px;">
+        <div class="ko-date-line">📅 18 jul · MetLife Stadium, Nueva York/NJ</div>
+        <div class="ko-teams-row">
+          <div class="ko-team"><span class="ko-flag" style="font-size:32px;">🇧🇷</span><span class="ko-tname" style="font-size:17px;">Brasil</span></div>
+          <div class="ko-vs-pill" style="font-size:16px; padding: 8px 12px;">VS</div>
+          <div class="ko-team right"><span class="ko-tname" style="font-size:17px;">Alemania</span><span class="ko-flag" style="font-size:32px;">🇩🇪</span></div>
+        </div>
+        <div class="ko-meta" style="margin-top:14px;"><span class="badge badge-red">Revancha del 7-1</span><span class="ko-note-text">La revancha más esperada</span></div>
+      </div>
+      <div class="ko-card gold-border" style="padding: 20px 20px;">
+        <div class="ko-date-line">📅 19 jul · AT&T Stadium, Dallas</div>
+        <div class="ko-teams-row">
+          <div class="ko-team"><span class="ko-flag" style="font-size:32px;">🇫🇷</span><span class="ko-tname" style="font-size:17px;">Francia</span></div>
+          <div class="ko-vs-pill" style="font-size:16px; padding: 8px 12px;">VS</div>
+          <div class="ko-team right"><span class="ko-tname" style="font-size:17px;">Argentina</span><span class="ko-flag" style="font-size:32px;">🇦🇷</span></div>
+        </div>
+        <div class="ko-meta" style="margin-top:14px;"><span class="badge badge-red">Revancha Qatar 2022</span><span class="ko-note-text">Reedición de la final</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL -->
+  <div class="phase" id="phase-final">
+    <div class="phase-header">
+      <div class="phase-icon">🏆</div>
+      <div>
+        <div class="phase-title">Gran Final</div>
+        <div class="phase-desc">Proyección · 19 jul 2026 · MetLife Stadium, NJ</div>
+      </div>
+    </div>
+    <div class="final-wrap">
+      <div class="final-card">
+        <div class="final-stadium">🏟️ MetLife Stadium · East Rutherford, NJ · 19 de julio, 2026</div>
+        <div class="final-teams">
+          <div class="final-team">
+            <span class="final-flag">🇧🇷</span>
+            <span class="final-tname">Brasil</span>
+          </div>
+          <span class="final-vs">VS</span>
+          <div class="final-team">
+            <span class="final-flag">🇫🇷</span>
+            <span class="final-tname">Francia</span>
+          </div>
+        </div>
+        <div class="final-divider"></div>
+        <div class="final-label">🏆 Final más probable</div>
+        <div class="final-sub">Basado en rankings FIFA actuales y rendimiento reciente</div>
+        <div style="display:flex; justify-content:center; gap:12px; margin-top:16px; font-size:12px; color: rgba(201,168,76,0.7); font-family:'Barlow Condensed', sans-serif; letter-spacing:1px;">
+          <span>🇧🇷 Busca su 6ª Copa</span>
+          <span style="opacity:.4">·</span>
+          <span>🇫🇷 Busca su 3ª Copa</span>
+        </div>
+      </div>
+      <div class="third-card">
+        <div style="flex:1;">
+          <div class="third-label">🥉 Tercer lugar · 16 jul · SoFi Stadium, LA</div>
+          <div class="ko-teams-row" style="margin-top:8px;">
+            <div class="ko-team"><span class="ko-flag" style="font-size:20px;">🇦🇷</span><span class="ko-tname">Argentina</span></div>
+            <div class="ko-vs-pill">VS</div>
+            <div class="ko-team right"><span class="ko-tname">Alemania</span><span class="ko-flag" style="font-size:20px;">🇩🇪</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.phase').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('phase-' + id).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
